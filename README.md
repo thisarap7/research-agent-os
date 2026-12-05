@@ -24,6 +24,14 @@ Read [OBJECTIVES.md](OBJECTIVES.md) for the full mission, measurable KPIs, phase
 
 ---
 
+## System Architecture
+
+![Research Agent OS Architecture](docs/assets/research-agent-os-architecture.png)
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the component breakdown, P1/P2/P3 data-flow schematic, and Mermaid source diagram.
+
+---
+
 ## Quickstart
 
 ### 1. Environment Setup (Python >= 3.10)
@@ -64,9 +72,12 @@ See [src/deid_harness/README.md](src/deid_harness/README.md) for CLI usage (`pse
 ```text
 research-agent-os/
 ├── config/
-│   └── model_policy.example.json   # Sanitized tier/role/privacy routing policy template
+│   └── model_policy.example.json              # Sanitized tier/role/privacy routing policy template
+├── docs/
+│   └── assets/
+│       └── research-agent-os-architecture.png # Visual system architecture schematic
 ├── scripts/
-│   └── repo_hygiene_check.py       # Zero-secret & zero-PII CI gate
+│   └── repo_hygiene_check.py                  # Zero-secret & zero-PII CI gate
 ├── src/
 │   ├── agent_handoff/              # MCP mailbox, realtime bus, vault bridge, FTS5 memory
 │   ├── model_routing/              # Quota- and privacy-aware model router
