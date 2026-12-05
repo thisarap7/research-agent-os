@@ -1,0 +1,42 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*_token.json
+*_secret*
+*_password*
+
+# Local runtime state & databases
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.sqlite3-journal
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.jsonl
+bus/
+staging/
+backups/
+data/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+nul
+.vscode/
+.idea/

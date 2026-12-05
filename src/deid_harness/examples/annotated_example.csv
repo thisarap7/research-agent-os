@@ -1,0 +1,5 @@
+note_id,annotator,text_marked
+N1,A,"[[PERSON:Nimal Perera]] presented with {{day 5 fever}}. Informant: [[PERSON:Sunil Fernando]]. Lives at [[ADDRESS:No 12, Temple Road]]."
+N2,A,"{{Platelets 48k}}, {{plasma leakage}} on USS. Wife [[PERSON:Dilani]] at bedside, phone [[PHONE:0771234567]]."
+N3,A,"The [[PERSON:Fernando]] family were present. Brought by [[PERSON:nimal kumara]], a neighbour."
+N4,A,"Patient's aiya [[PERSON:Sunil]] came. [[PERSON:රංජන්]] ඇතුළත් කළා. BHT [[BHT:BHT 1234/26]]."

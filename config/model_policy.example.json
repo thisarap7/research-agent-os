@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "updated": "2026-12-05",
+  "philosophy": "Approved primary lane handles demanding work and is the ONLY lane allowed for P3 (patient-identifiable) data. Non-P3 work shifts to low-cost or local lanes when primary quota thresholds are reached.",
+  "billing_notes": {
+    "claude-sub": "Approved institutional/team Claude Code CLI lane. Primary for demanding tiers and P3-eligible when organizationally approved.",
+    "openrouter": "Low-cost/free cloud models for non-P3 (P1/P2) research synthesis and reasoning.",
+    "groq": "Fast inference API for non-P3 triage and relays.",
+    "gemini": "API lane for non-P3 lightweight tasks.",
+    "openai-codex": "OAuth/CLI coding lane for non-P3 tasks.",
+    "nous": "Fallback free/portal lane for non-P3 tasks."
+  },
+  "seat_thresholds": {
+    "doc": "Utilization demotion trigger. When 5-hour or weekly usage reaches demote_pct, P1/P2 tiers shift primary seat to the end of the chain. P3 never demotes.",
+    "warn_pct": 50,
+    "exhaust_pct": 50,
+    "either_window": true,
+    "demote_pct": {
+      "t0": 50,
+      "t1": 50,
+      "t2": 50,
+      "t3": 50,
+      "t3h": 50,
+      "t4": 50,
+      "sub": 50,
+      "tlong": 50,
+      "code_critical": 50,
+      "t_logic": 50,
+      "t_logic_notools": 50,
+      "architect": 50
+    }
+  },
+  "tiers": {
+    "t0": {
+      "label": "ack / receipt / relay - fast & cheap",
+      "chain": [
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "provider": "openrouter"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "provider": "gemini"
+        },
+        {
+          "model": "qwen/qwen3.8-27b",
+          "provider": "groq"
+        },
+        {
+          "model": "haiku",
+          "provider": "claude-subscription-directsdk-experimental"
+        }
+      ]
+    },
+    "t1": {
+      "label": "short summarize / classify / monitor",
+      "chain": [
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "provider": "openrouter"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "provider": "gemini"
+        },
+        {
+          "model": "qwen/qwen3.8-27b",
+          "provider": "groq"
+        },
+        {
+          "model": "haiku",
+          "provider": "claude-subscription-directsdk-experimental"
+        }
+      ]
+    },
+    "t2": {
+      "label": "tool-calling / calendar / file search / screening",
+      "chain": [
+        {
+          "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "provider": "openrouter"
+        },
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "provider": "openrouter"
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "provider": "gemini"
+        },
+        {
+          "model": "qwen/qwen3.8-27b",
+          "provider": "groq"
+        },
+        {
+          "model": "haiku",
+          "provider": "claude-subscription-directsdk-experimental"
+        }
+      ]
+    },
+    "t3": {
+      "label": "research synthesis / writing / literature review",
+      "chain": [
+        {
+          "model": "opus",
+          "provider": "claude-subscription-directsdk-experimental"
+        },
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "provider": "openrouter"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "provider": "openai-codex"
+        },
+        {
+          "model": "qwen/qwen3.8-27b",
+          "provider": "groq"
+        }
+      ]
+    },
+    "t3h": {
+      "label": "high-stakes clinical research / submission ops",
+      "chain": [
+        {
+          "model": "opus",
+          "provider": "claude-subscription-directsdk-experimental"
+        },
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "provider": "openrouter"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "provider": "openai-codex"
+        }
+      ]
+    },
+    "t4": {
+      "label": "highest reasoning / complex protocol design",
+      "chain": [
+        {
+          "model": "opus",
+          "provider": "claude-subscription-directsdk-experimental"
+        },
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "provider": "openrouter"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "provider": "openai-codex"
+        }
+      ]
+    },
+    "sub": {
+      "label": "coding & engineering tasks",
+      "chain": [
+        {
+          "model": "sonnet",
+          "provider": "claude-subscription-directsdk-experimental"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "provider": "openai-codex"
+        },
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "provider": "openrouter"
+        }
+      ]
+    },
+    "code_critical": {
+      "label": "critical infrastructure & security-sensitive code",
+      "chain": [
+        {
+          "model": "opus",
+          "provider": "claude-subscription-directsdk-experimental"
+        },
+        {
+          "model": "gpt-5.6-sol",
+          "provider": "openai-codex"
+        }
+      ]
+    },
+    "t_logic": {
+      "label": "structured logic & analytical verification (with tools)",
+      "chain": [
+        {
+          "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "provider": "openrouter"
+        },
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "provider": "openrouter"
+        },
+        {
+          "model": "opus",
+          "provider": "claude-subscription-directsdk-experimental"
+        }
+      ]
+    },
+    "t_logic_notools": {
+      "label": "pure text logic (no tool calls)",
+      "chain": [
+        {
+          "model": "google/gemma-4-31b-it:free",
+          "provider": "openrouter"
+        },
+        {
+          "model": "opus",
+          "provider": "claude-subscription-directsdk-experimental"
+        }
+      ]
+    }
+  },
+  "roles": {
+    "ack": "t0",
+    "relay": "t0",
+    "summarize": "t1",
+    "classify": "t1",
+    "calendar": "t2",
+    "security_scan": "t2",
+    "doc_save": "t2",
+    "file_search": "t2",
+    "tool_calling": "t2",
+    "literature_search": "t3",
+    "research_synthesis": "t3",
+    "paper_writing": "t3",
+    "science_work": "t3",
+    "team_docs": "t3",
+    "email_action": "t3",
+    "email_draft": "t3",
+    "submission_ops": "t3h",
+    "ethics_submission_docs": "t3h",
+    "clinical_research": "t3h",
+    "clinical": "t3h",
+    "code_gen": "sub",
+    "refactor": "sub",
+    "code_review": "sub",
+    "debug": "sub",
+    "code_critical": "code_critical",
+    "logic": "t_logic",
+    "technical_analysis": "t_logic",
+    "logic_notools": "t_logic_notools",
+    "higher_reasoning": "t4"
+  },
+  "cascade": {
+    "doc": "Cheap-scout -> strong-finisher handover. Roles not listed in cascade_roles run direct.",
+    "scout_tier": "t2",
+    "cascade_roles": [
+      "literature_search",
+      "research_synthesis",
+      "email_action",
+      "email_draft",
+      "team_docs"
+    ],
+    "direct_roles": [
+      "submission_ops",
+      "ethics_submission_docs",
+      "clinical",
+      "code_gen",
+      "refactor",
+      "code_review",
+      "debug",
+      "code_critical"
+    ],
+    "escalate_below_confidence": 0.85,
+    "require_sources_cited": true,
+    "scout_max_query_chars": 60000,
+    "timeout_scout_s": 420,
+    "timeout_finisher_s": 900,
+    "p3_policy": "P3 patient-identifiable data is restricted to approved P3 lanes and fails closed when unavailable."
+  },
+  "privacy": {
+    "classes": {
+      "P1": "public / administrative: any configured lane",
+      "P2": "internal work & de-identified research data (no direct identifiers): any non-P3 lane approved by policy",
+      "P3": "patient-identifiable: restricted strictly to P3-approved provider lanes; fail closed if unavailable"
+    },
+    "p3_fallback": null,
+    "p3_rule": "Fail closed by default: P3 refuses execution unless an approved P3 lane is available (or privacy.p3_fallback is explicitly configured by local governance)."
+  }
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-agent-os"
+version = "0.1.0"
+description = "Privacy-first multi-agent handoff, policy-driven model routing, and local-first de-identification for clinical and research teams."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.0.0"]
+llm = ["anthropic>=0.39.0"]
+dev = ["pytest>=8.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "src/agent_handoff"]
+testpaths = ["tests"]
+addopts = "-v"
